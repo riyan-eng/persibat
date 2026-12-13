@@ -68,6 +68,7 @@ export default function Hero() {
         </motion.p>
 
         <h1 className="font-display uppercase leading-[0.86] tracking-tight">
+          <span className="sr-only">Persibat Batang, </span>
           <motion.span {...rise(0.2)} className="block text-[clamp(3.5rem,12vw,10.5rem)]">
             Laskar
           </motion.span>
