@@ -1,0 +1,14 @@
+{
+  "name": "Persibat Batang",
+  "short_name": "Persibat",
+  "description": "Klub sepak bola Kabupaten Batang, Jawa Tengah. Laskar Banteng Alas Roban.",
+  "lang": "id",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0d0f",
+  "theme_color": "#d7141a",
+  "icons": [
+    { "src": "/favicon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

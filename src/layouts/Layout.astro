@@ -4,12 +4,45 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 const {
-  title = 'Persibat Batang — Laskar Alas Roban',
-  description = 'Persibat Batang, klub sepak bola kebanggaan Kabupaten Batang, Jawa Tengah. Sejarah, jersey, stadion Moh. Sarengat, dan suporter Laskar Alas Roban.',
+  title = 'Persibat Batang — Laskar Alas Roban | Klub Sepak Bola Kabupaten Batang',
+  description = 'Persibat Batang, klub sepak bola Kabupaten Batang, Jawa Tengah, sejak 1974. Sejarah, rekor musim, jersey, Stadion Moh. Sarengat, dan suporter Laskar Alas Roban.',
+  image = '/og-image.jpg',
+  imageAlt = 'Persibat Batang, Laskar Banteng Alas Roban, dengan lambang klub di atas foto tribun Stadion Moh. Sarengat',
 } = Astro.props;
+
+const site = Astro.site ?? new URL('https://persibat-six.vercel.app');
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
+
+// Data terstruktur agar mesin pencari mengenali halaman ini sebagai klub sepak bola.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsTeam',
+  name: 'Persibat Batang',
+  alternateName: ['Persatuan Sepak Bola Indonesia Batang', 'Laskar Banteng Alas Roban', 'Laskar Alas Roban'],
+  sport: 'Sepak bola',
+  foundingDate: '1974-09-05',
+  url: site.href,
+  logo: new URL('/favicon-512.png', site).href,
+  image: imageUrl,
+  description,
+  location: {
+    '@type': 'StadiumOrArena',
+    name: 'Stadion Moh. Sarengat',
+    maximumAttendeeCapacity: 15000,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Batang',
+      addressRegion: 'Jawa Tengah',
+      addressCountry: 'ID',
+    },
+  },
+};
 ---
 
 <!doctype html>
@@ -17,16 +50,42 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#d7141a" />
+
+    <!-- Pratinjau saat dibagikan (WhatsApp, Facebook, LinkedIn, Telegram) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Persibat Batang" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/stadion.jpg" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:secure_url" content={imageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
     <link rel="apple-touch-icon" href="/favicon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preload" as="image" href="/images/stadion.jpg" fetchpriority="high" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <slot />
