@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  center?: boolean;
+}
+const { eyebrow, title, accent, center = false } = Astro.props;
+---
+
+<div class:list={[center && 'text-center']}>
+  <p
+    class:list={[
+      'flex items-center gap-3 font-condensed text-sm font-bold uppercase tracking-[0.3em] text-merah-400',
+      center && 'justify-center',
+    ]}
+  >
+    <span class="h-px w-8 bg-merah-500"></span>
+    {eyebrow}
+  </p>
+  <h2 class="mt-4 font-display text-5xl uppercase leading-[0.95] md:text-7xl">
+    {title}
+    {accent && <span class="block text-merah-500">{accent}</span>}
+  </h2>
+</div>

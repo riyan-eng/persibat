@@ -1,0 +1,25 @@
+---
+interface Props {
+  items: string[];
+}
+import SoccerBall from './football/SoccerBall';
+const { items } = Astro.props;
+const loop = [...items, ...items, ...items, ...items];
+---
+
+<div class="relative -rotate-1 overflow-hidden border-y-4 border-arang bg-merah-600 py-4" aria-hidden="true">
+  <div class="flex w-max animate-marquee">
+    {
+      [0, 1].map((half) => (
+        <ul class="flex shrink-0 items-center">
+          {loop.map((t, i) => (
+            <li class="flex items-center gap-8 pr-8 font-display text-3xl uppercase tracking-wide text-white md:text-4xl">
+              {t}
+              <SoccerBall id={`mq-${half}-${i}`} className="size-8 shrink-0" />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>

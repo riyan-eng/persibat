@@ -1,0 +1,37 @@
+---
+// Syal suporter rajut merah-hitam, dipakai sebagai pembatas sebelum bagian Suporter.
+interface Props {
+  text?: string;
+}
+const { text = 'Persibat Batang' } = Astro.props;
+const fringe = Array.from({ length: 220 });
+---
+
+<div class="relative z-10 -my-6 -rotate-2 py-2" aria-hidden="true">
+  <div class="flex justify-center gap-[6px] overflow-hidden px-2">
+    {fringe.map(() => <span class="h-5 w-[6px] shrink-0 rounded-b-full bg-merah-700"></span>)}
+  </div>
+  <div class="scarf-knit flex items-stretch shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]">
+    <div class="w-5 shrink-0 bg-arang sm:w-16 md:w-28"></div>
+    <div class="w-3 shrink-0 bg-emas sm:w-6 md:w-8"></div>
+    <div class="flex min-w-0 flex-1 items-center justify-center gap-6 bg-merah-600 px-2 py-4 md:gap-10">
+      <span class="hidden h-px flex-1 border-t-4 border-dotted border-white/40 md:block"></span>
+      <span class="whitespace-nowrap font-display text-[1.6rem] uppercase tracking-[0.1em] sm:text-3xl sm:tracking-[0.18em] text-white md:text-5xl">{text}</span>
+      <span class="hidden h-px flex-1 border-t-4 border-dotted border-white/40 md:block"></span>
+    </div>
+    <div class="w-3 shrink-0 bg-emas sm:w-6 md:w-8"></div>
+    <div class="w-5 shrink-0 bg-arang sm:w-16 md:w-28"></div>
+  </div>
+  <div class="flex justify-center gap-[6px] overflow-hidden px-2">
+    {fringe.map(() => <span class="h-5 w-[6px] shrink-0 rounded-t-full bg-merah-700"></span>)}
+  </div>
+</div>
+
+<style>
+  /* Tekstur rajutan: garis-garis halus diagonal di atas warna dasar */
+  .scarf-knit > div {
+    background-image:
+      repeating-linear-gradient(45deg, rgb(0 0 0 / 0.12) 0 2px, transparent 2px 6px),
+      repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.06) 0 2px, transparent 2px 6px);
+  }
+</style>

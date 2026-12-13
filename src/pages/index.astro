@@ -1,0 +1,334 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.tsx';
+import Hero from '../components/Hero.tsx';
+import Reveal from '../components/Reveal.tsx';
+import Stats from '../components/Stats.tsx';
+import JerseyShowcase from '../components/JerseyShowcase.tsx';
+import SeasonTable from '../components/SeasonTable.tsx';
+import BallTrack from '../components/football/BallTrack.tsx';
+import PitchLines from '../components/football/PitchLines.tsx';
+import Scarf from '../components/football/Scarf.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Marquee from '../components/Marquee.astro';
+import { Flag, Medal, Megaphone, Star, Trees, Users } from 'lucide-react';
+import { club, credits, legends, supporters, timeline } from '../data/club';
+---
+
+<Layout>
+  <a
+    href="#sejarah"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-emas focus:px-4 focus:py-2 focus:font-semibold focus:text-arang"
+  >
+    Lewati ke konten
+  </a>
+
+  <Navbar client:load />
+
+  <main class="overflow-x-clip">
+    <Hero client:load />
+
+    <Marquee items={['Persibat Batang', 'Laskar Alas Roban', 'Banteng Alas Roban', 'Moh. Sarengat', 'Sejak 1974']} />
+
+    <!-- SEJARAH -->
+    <section id="sejarah" class="relative py-24 md:py-36">
+      <div class="mx-auto grid max-w-7xl gap-16 px-5 md:px-8 lg:grid-cols-2 lg:gap-24">
+        <Reveal client:visible from="left">
+          <SectionHeading eyebrow="Sejarah Klub" title="Banteng dari" accent="hutan Roban" />
+          <div class="mt-8 space-y-5 text-lg leading-relaxed text-kapur/70">
+            <p>
+              Didirikan pada <strong class="text-white">5 September 1974</strong> dengan nama <em>Persiba Batang</em>.
+              PSSI kemudian merekomendasikan pergantian nama karena sudah ada Persiba Bantul dan Persiba Balikpapan.
+              Sejak itulah lahir nama <strong class="text-white">Persibat Batang</strong>.
+            </p>
+            <p>
+              Julukan <strong class="text-white">Laskar Banteng Alas Roban</strong> diambil dari Alas Roban, hutan di
+              jalur Pantura Batang yang dikenal di seluruh Pulau Jawa lewat kisah-kisah mistisnya.
+            </p>
+          </div>
+          <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+            <li class="flex gap-4 rounded-2xl border border-white/10 bg-arang-2 p-5">
+              <Trees className="size-6 shrink-0 text-emas" />
+              <div>
+                <p class="font-condensed text-lg font-bold uppercase tracking-wide">Alas Roban</p>
+                <p class="text-sm text-kapur/60">Hutan legendaris Pantura, asal julukan klub.</p>
+              </div>
+            </li>
+            <li class="flex gap-4 rounded-2xl border border-white/10 bg-arang-2 p-5">
+              <Flag className="size-6 shrink-0 text-emas" />
+              <div>
+                <p class="font-condensed text-lg font-bold uppercase tracking-wide">Merah dan hitam</p>
+                <p class="text-sm text-kapur/60">Warna kebesaran di tribun dan di lapangan.</p>
+              </div>
+            </li>
+          </ul>
+        </Reveal>
+
+        <Reveal client:visible from="right" delay={0.1} className="relative">
+          <div class="relative overflow-hidden rounded-[2rem]">
+            <img
+              src="/images/tribun-persibat.jpg"
+              alt="Tribun Stadion Moh. Sarengat penuh suporter berbaju merah saat Persibat bertanding"
+              class="aspect-[4/3] w-full object-cover"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-arang via-arang/10 to-transparent"></div>
+            <p class="absolute right-5 top-5 rounded-full bg-arang/70 px-4 py-1.5 font-condensed text-xs font-bold uppercase tracking-[0.2em] text-white backdrop-blur">
+              Tribun Moh. Sarengat
+            </p>
+          </div>
+          <div class="absolute -bottom-8 -left-4 flex items-center gap-4 rounded-2xl bg-merah-600 p-5 pr-8 shadow-2xl md:-left-10">
+            <img src="/images/logo.jpg" alt="Lambang Persibat Batang" class="size-16 rounded-xl bg-white object-contain p-1" />
+            <div>
+              <p class="font-display text-3xl leading-none">1974</p>
+              <p class="mt-1 font-condensed text-xs font-bold uppercase tracking-[0.2em] text-white/80">Tahun berdiri</p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="mx-auto mt-28 max-w-7xl px-5 md:px-8">
+        <Stats client:visible />
+      </div>
+    </section>
+
+    <!-- PERJALANAN -->
+    <section id="perjalanan" class="relative overflow-hidden bg-arang-2 py-24 md:py-36">
+      <div class="pitch-lines absolute inset-0 opacity-50"></div>
+      <div class="relative mx-auto max-w-7xl px-5 md:px-8">
+        <Reveal client:visible>
+          <SectionHeading eyebrow="Perjalanan" title="Dari Divisi Dua" accent="sampai Liga 2" />
+        </Reveal>
+
+        <BallTrack client:visible />
+
+        <ol class="relative mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {
+            timeline.map((item, i) => (
+              <li>
+                <Reveal client:visible delay={(i % 4) * 0.08} className="h-full">
+                  <article class="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-arang p-7 transition-colors hover:border-merah-500/60">
+                    <span
+                      aria-hidden="true"
+                      class="absolute -right-3 -top-6 font-display text-8xl text-white/[0.04] transition-colors group-hover:text-merah-600/20"
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <p class="font-display text-3xl text-merah-500">{item.year}</p>
+                    <h3 class="mt-4 font-condensed text-xl font-bold uppercase tracking-wide">{item.title}</h3>
+                    <p class="mt-3 text-[15px] leading-relaxed text-kapur/60">{item.body}</p>
+                  </article>
+                </Reveal>
+              </li>
+            ))
+          }
+        </ol>
+
+        <SeasonTable client:visible />
+      </div>
+    </section>
+
+    <!-- JERSEY -->
+    <section id="jersey" class="grass relative isolate overflow-hidden py-24 md:py-36">
+      <PitchLines className="absolute left-1/2 top-1/2 -z-10 w-[80rem] max-w-none -translate-x-1/2 -translate-y-1/2 text-white/[0.07]" />
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-arang to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-arang to-transparent"></div>
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <Reveal client:visible>
+          <SectionHeading eyebrow="Seragam Tempur" title="Jersey" accent="Laskar" center />
+        </Reveal>
+        <div class="mt-16">
+          <JerseyShowcase client:visible />
+        </div>
+      </div>
+    </section>
+
+    <!-- STADION -->
+    <section id="stadion" class="relative isolate overflow-hidden py-24 md:py-36">
+      <img
+        src="/images/stadion.jpg"
+        alt=""
+        class="absolute inset-0 -z-20 h-full w-full object-cover opacity-60"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-arang via-arang/70 to-arang"></div>
+
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <Reveal client:visible from="left">
+            <SectionHeading eyebrow="Markas" title="Stadion" accent="Moh. Sarengat" />
+            <p class="mt-8 max-w-xl text-lg leading-relaxed text-kapur/70">
+              Kandang Persibat berkapasitas sekitar <strong class="text-white">15.000 penonton</strong> dan dikenal
+              memiliki salah satu kualitas rumput terbaik di Jawa Tengah. Pada 2006 operator liga menunjuknya sebagai
+              tuan rumah babak 8 besar Divisi Utama: <strong class="text-white">PSIS Semarang vs Persiba Balikpapan</strong>.
+            </p>
+            <p class="mt-4 max-w-xl text-lg leading-relaxed text-kapur/70">
+              Di luar sepak bola, lintasannya dipakai untuk lomba atletik pelajar tingkat kabupaten setiap tahun.
+            </p>
+            <div class="mt-10 grid grid-cols-2 gap-4 sm:max-w-md">
+              <div class="rounded-2xl border border-white/10 bg-arang/70 p-5 backdrop-blur">
+                <p class="font-display text-4xl">15K</p>
+                <p class="mt-1 font-condensed text-xs font-bold uppercase tracking-[0.2em] text-kapur/50">Kapasitas</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-arang/70 p-5 backdrop-blur">
+                <p class="font-display text-4xl">2006</p>
+                <p class="mt-1 font-condensed text-xs font-bold uppercase tracking-[0.2em] text-kapur/50">Tuan rumah 8 besar</p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal client:visible from="right" delay={0.1}>
+            <figure class="flex gap-6 rounded-[2rem] border border-white/10 bg-arang-2/90 p-6 backdrop-blur">
+              <img
+                src="/images/sarengat.jpg"
+                alt="Mohammad Sarengat, sprinter asal Batang, tahun 1962"
+                class="w-28 shrink-0 rounded-2xl object-cover grayscale md:w-36"
+                loading="lazy"
+              />
+              <figcaption>
+                <p class="flex items-center gap-2 font-condensed text-xs font-bold uppercase tracking-[0.2em] text-emas">
+                  <Medal className="size-4" /> Asal nama stadion
+                </p>
+                <p class="mt-3 font-condensed text-2xl font-bold uppercase leading-tight">Mohammad Sarengat</p>
+                <p class="mt-2 text-[15px] leading-relaxed text-kapur/65">
+                  Sprinter putra Batang peraih dua emas Asian Games 1962: lari 100 m dan lari gawang 110 m putra.
+                </p>
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+
+    <Scarf text="Laskar Alas Roban" />
+
+    <!-- SUPORTER -->
+    <section id="suporter" class="bg-arang-2 py-24 md:py-36">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <Reveal client:visible>
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading eyebrow="Pemain ke-12" title="Suara" accent="Tribun Roban" />
+            <p class="max-w-sm text-kapur/60">
+              Tiga kelompok suporter yang membuat Moh. Sarengat merah-hitam setiap laga kandang.
+            </p>
+          </div>
+        </Reveal>
+
+        <div class="mt-16 grid gap-6 md:grid-cols-3">
+          {
+            supporters.map((s, i) => (
+              <Reveal client:visible delay={i * 0.1} className="h-full">
+                <article class="group h-full overflow-hidden rounded-3xl border border-white/10 bg-arang transition-colors hover:border-merah-500/60">
+                  <div class="aspect-[4/3] overflow-hidden">
+                    <img
+                      src={s.image}
+                      alt={s.alt}
+                      loading="lazy"
+                      class="h-full w-full object-cover object-[center_75%] transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div class="p-7">
+                    <Megaphone className="size-6 text-merah-400" />
+                    <h3 class="mt-3 font-display text-3xl uppercase">{s.name}</h3>
+                    <p class="mt-2 text-[15px] leading-relaxed text-kapur/70">{s.body}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGENDA -->
+    <section class="py-24 md:py-32">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <Reveal client:visible>
+          <SectionHeading eyebrow="Jejak Bintang" title="Pernah berseragam" accent="Persibat" />
+        </Reveal>
+        <ul class="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            legends.map((p) => (
+              <li class="group flex items-center justify-between gap-4 bg-arang px-7 py-6 transition-colors hover:bg-merah-700">
+                <div>
+                  <p class="font-condensed text-2xl font-bold uppercase tracking-wide">{p.name}</p>
+                  <p class="font-condensed text-sm font-semibold uppercase tracking-[0.2em] text-kapur/50 group-hover:text-white/80">
+                    {p.pos}, {p.years}
+                  </p>
+                </div>
+                <Star className="size-5 shrink-0 text-emas" />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- AJAKAN -->
+    <section class="px-5 pb-24 md:px-8 md:pb-32">
+      <Reveal client:visible className="mx-auto max-w-7xl">
+        <div class="relative isolate overflow-hidden rounded-[2.5rem] bg-merah-600 px-8 py-16 md:px-16 md:py-24">
+          <div class="pitch-lines absolute inset-0 -z-10 opacity-60"></div>
+          <PitchLines className="absolute -right-[28rem] top-1/2 -z-10 w-[64rem] max-w-none -translate-y-1/2 text-white/20" strokeWidth={3} />
+          <img
+            src="/images/logo.jpg"
+            alt=""
+            class="absolute -bottom-10 right-6 -z-10 hidden w-72 rotate-12 rounded-full opacity-15 mix-blend-luminosity md:block"
+          />
+          <p class="flex items-center gap-2 font-condensed text-sm font-bold uppercase tracking-[0.25em] text-white/80">
+            <Users className="size-4" /> Satu Batang, satu Persibat
+          </p>
+          <h2 class="mt-4 max-w-3xl font-display text-5xl uppercase leading-[0.95] md:text-7xl">
+            Isi tribun. Kibarkan merah-hitam.
+          </h2>
+          <p class="mt-6 max-w-xl text-lg text-white/85">
+            Dukung Laskar Alas Roban mengembalikan kejayaan di setiap laga kandang Stadion Moh. Sarengat.
+          </p>
+        </div>
+      </Reveal>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-arang">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_1fr] md:px-8">
+      <div class="flex items-start gap-4">
+        <img src="/images/logo.jpg" alt="" class="size-14 rounded-full bg-white object-contain p-1" />
+        <div>
+          <p class="font-display text-2xl tracking-wide">PERSIBAT BATANG</p>
+          <p lang="jv" class="mt-1 font-jawa text-xl text-kapur/40">{club.javanese}</p>
+          <p class="mt-2 text-sm text-kapur/55">{club.fullName}</p>
+          <p class="text-sm text-kapur/55">{club.stadium}, Kabupaten Batang, Jawa Tengah</p>
+        </div>
+      </div>
+      <div class="text-sm text-kapur/45">
+        <p class="font-condensed font-bold uppercase tracking-[0.2em] text-kapur/70">Kredit foto</p>
+        <ul class="mt-3 space-y-1.5">
+          {
+            credits.map((c) => (
+              <li>
+                {c.what}: {c.who},{' '}
+                <a href={c.href} target="_blank" rel="noopener" class="underline decoration-white/20 underline-offset-2 hover:text-white">
+                  {c.license}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4">Konten dirangkum dari Wikipedia, Bola.com, Mojok.co, dan Jawa Pos.</p>
+      </div>
+    </div>
+    <div class="border-t border-white/5">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-center md:flex-row md:px-8 md:text-left">
+        <p class="font-condensed text-xs font-semibold uppercase tracking-[0.25em] text-kapur/35">
+          © {new Date().getFullYear()} Persibat Batang, Laskar Alas Roban
+        </p>
+        <p class="text-sm text-kapur/50">
+          Website dibuat oleh <span class="font-semibold text-kapur/80">Riyan</span>,{' '}
+          <a href="mailto:fbriyant11@gmail.com" class="underline decoration-white/20 underline-offset-2 hover:text-white">
+            fbriyant11@gmail.com
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</Layout>
