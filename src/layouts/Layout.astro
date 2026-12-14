@@ -19,6 +19,16 @@ const site = Astro.site ?? new URL('https://persibat-six.vercel.app');
 const canonical = new URL(Astro.url.pathname, site).href;
 const imageUrl = new URL(image, site).href;
 
+// Nama situs yang ditampilkan Google di atas hasil pencarian (menggantikan "Vercel").
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Persibat Batang',
+  alternateName: ['Persibat', 'Laskar Alas Roban'],
+  url: site.href,
+  inLanguage: 'id',
+};
+
 // Data terstruktur agar mesin pencari mengenali halaman ini sebagai klub sepak bola.
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -78,7 +88,11 @@ const jsonLd = {
     <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
     <link rel="apple-touch-icon" href="/favicon-180.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -87,6 +101,7 @@ const jsonLd = {
     <meta name="generator" content={Astro.generator} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
   </head>
   <body>
     <slot />
